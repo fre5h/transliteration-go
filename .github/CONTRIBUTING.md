@@ -1,19 +1,57 @@
 # Contributing
 
-First of all, **thank you** for contributing, **you are awesome**!
+First of all, **thank you** for contributing, **you are awesome**! 🎉
 
-Here are a few rules to follow in order to ease code reviews, and discussions before maintainers accept and merge your work.
+Bug reports, feature requests, documentation fixes and code are all welcome.
 
-You MUST run the test suite.
+## Before you start
 
-You MUST write (or update) unit tests.
+- **Bugs:** [open an issue](https://github.com/fre5h/transliteration-go/issues) with the input text, the output you
+  got and the output you expected. When the result goes against the official transliteration rules, link the rule.
+- **New features or larger changes:** open an issue first so we can agree on the approach before you write code.
+- **Small fixes** (typos, docs, obvious bugs): just open a pull request.
 
-You SHOULD write documentation.
+## Development setup
 
-Please, write [commit messages that make sense](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html),
-and [rebase your branch](http://git-scm.com/book/en/Git-Branching-Rebasing) before submitting your Pull Request.
+You need the Go version from [`go.mod`](../go.mod) or newer, and optionally
+[golangci-lint](https://golangci-lint.run/welcome/install/) v2.
 
-One may ask you to [squash your commits](http://gitready.com/advanced/2009/02/10/squashing-commits-with-rebase.html) too.
-This is used to "clean" your Pull Request before merging it (we don't want commits such as `fix tests`, `fix 2`, `fix 3`, etc.).
+```bash
+git clone https://github.com/<your-username>/transliteration-go.git
+cd transliteration-go
+go test ./...
+```
 
-Thank you!
+## Before you open a pull request
+
+Run the same checks as [CI](workflows/ci.yml):
+
+```bash
+gofmt -l .                     # must print nothing
+go vet ./...
+go mod tidy -diff              # must print nothing
+go test -race -shuffle=on ./...
+golangci-lint run
+```
+
+Also make sure that:
+
+- you **added or updated tests**: every change in the transliteration rules needs test cases in
+  `transliteration_test.go`;
+- you **updated the documentation** (`README.md`, Go doc comments) when behavior or the public API changes;
+- the public API stays **backward compatible**; a breaking change needs a discussion first.
+
+## Commits and pull requests
+
+- Write commit messages in the [Conventional Commits](https://www.conventionalcommits.org/) style, for example
+  `feat: improve transliteration`, `fix: handle apostrophe before "є"`, `docs: update examples`.
+- Keep a pull request focused on one change, and describe what it changes and why.
+- Rebase your branch on the latest `main` instead of merging `main` into it.
+- Pull requests are squash-merged, so there is no need to tidy up `fix tests` commits yourself.
+- CI must pass before a pull request can be merged.
+
+## License
+
+By contributing, you agree that your contributions are licensed under the project's [MIT License](../LICENSE).
+
+Thank you! 💙💛
